@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bảng điều khiển - MiiT Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f5f5db",
+                        "background-light": "#f8f8f6",
+                        "background-dark": "#1f1f13",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .sidebar-item-active {
+            background-color: #f5f5db;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-primary/30 flex flex-col bg-white dark:bg-background-dark/50">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center overflow-hidden border border-primary/50" data-alt="MiiT Fashion Logo">
+<span class="material-symbols-outlined text-slate-800">apparel</span>
+</div>
+<div>
+<h1 class="text-base font-bold leading-none">MiiT Admin</h1>
+<p class="text-xs text-slate-500 mt-1">Hệ thống quản trị</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="sidebar-item-active flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Bảng điều khiển</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-sm font-medium">Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="text-sm font-medium">Bộ sưu tập</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-sm font-medium">Tin nhắn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Cài đặt</span>
+</a>
+</nav>
+<div class="p-4 border-t border-primary/20">
+<div class="flex items-center gap-3 p-2">
+<div class="size-9 rounded-full bg-slate-200" data-alt="User profile avatar portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDot5wZBe0QpbBm6gEZJd0Rjg3CssP8Qw7ChcB_FKvi91DeG7OJosnqav_R0Uqy_G61y_zOaFkq7lMJo_hAcZJBBukv3jCmo5EbMNCbP7OU9d-htKqn2XCM4fT0Fy-OfbQi-fl_2ha-8bz4QP5-UwyQqH4wzkjDXIXTu9JPUM9Ht1T4zU8E9b8NP1Qf_K_7a6Me_Ghu7Z_WZHKEXE7LacwOQEdSneMmTKNbZy8_nQyqhH507uu3CZx7XgtfOt6g6Y-0nqAwJ8z-PDkQ')"></div>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate">Linh MiiT</p>
+<p class="text-xs text-slate-500 truncate">Quản lý cửa hàng</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Header -->
+<header class="h-16 border-b border-primary/30 bg-white/80 backdrop-blur-md flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold">Tổng quan hệ thống</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-primary/20 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary w-64" placeholder="Tìm kiếm dữ liệu..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-primary/30 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 rounded-full hover:bg-primary/30 transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-8 space-y-8 max-w-7xl mx-auto w-full">
+<section>
+<div class="mb-6">
+<h1 class="text-2xl font-black tracking-tight">Chào mừng quay trở lại, MiiT Admin</h1>
+<p class="text-slate-500">Dưới đây là hoạt động của cửa hàng bạn trong 24 giờ qua.</p>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary/40 rounded-lg text-slate-800">ads_click</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+12.5%</span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Tổng lượt click chuyển hướng</p>
+<h3 class="text-2xl font-black">24,512</h3>
+<p class="text-[10px] text-slate-400 mt-2">Shopee, Lazada &amp; TikTok</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary/40 rounded-lg text-slate-800">inventory_2</span>
+<span class="text-xs font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded">0%</span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Số sản phẩm đang bán</p>
+<h3 class="text-2xl font-black">186</h3>
+<p class="text-[10px] text-slate-400 mt-2">Trong 5 bộ sưu tập</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary/40 rounded-lg text-slate-800">contact_support</span>
+<span class="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded">+3</span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Yêu cầu liên hệ mới</p>
+<h3 class="text-2xl font-black">12</h3>
+<p class="text-[10px] text-slate-400 mt-2">Cần phản hồi sớm</p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary/40 rounded-lg text-slate-800">visibility</span>
+<span class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">+8.2%</span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Lượt xem trang web</p>
+<h3 class="text-2xl font-black">8,902</h3>
+<p class="text-[10px] text-slate-400 mt-2">Lượt truy cập duy nhất</p>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Most Clicked Products -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white rounded-xl border border-primary/40 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-primary/20 flex items-center justify-between">
+<h3 class="font-bold text-lg">Sản phẩm được click nhiều nhất</h3>
+<button class="text-xs font-bold text-slate-600 border border-primary px-3 py-1 rounded-lg hover:bg-primary transition-colors">Xem báo cáo chi tiết</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left">
+<thead>
+<tr class="text-xs font-bold text-slate-400 uppercase tracking-wider bg-primary/10">
+<th class="px-6 py-3">Sản phẩm</th>
+<th class="px-6 py-3">Nền tảng chính</th>
+<th class="px-6 py-3">Lượt Click</th>
+<th class="px-6 py-3">Tỷ lệ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/10">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0" data-alt="Model wearing yellow oversized t-shirt" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBHtr-qwcL56aUlySHWz24hqnhJxzIqUF8o413_EwtLU7wpsOiXP94PMt5pdj6GplsZ8f9ibYtbSGv0zmxNLiRK2NFA1yywLrq3UgLJwEHMuuPRVskVzdjstLSxp515nCLua8I9BkxeJEfG95qdCx-rKgbjKsXvsLmaaiEXU2rQJDNZBidGkdUwFF4KQDy9s5D27zOKVOvwu17_bo6YpbDgocIGS4LFQNlZvdzkEKnxv56y_UVm2r2ANDCKhmoQSYOf7qWMDApRrY98')"></div>
+<span class="text-sm font-semibold truncate">Áo thun MiiT Oversize Yellow</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold bg-[#ee4d2d]/10 text-[#ee4d2d]">Shopee</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold">1,240</td>
+<td class="px-6 py-4">
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-slate-800 h-full" style="width: 85%"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0" data-alt="Stylish autumn trench coat for women" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDdq45Hjat5remHFfpiq4XLcxpZDdMlVzNQDzheyT986wfCJuBZ6PXE1XeqXeztrYnVhgGwaVIF4L5aA5kx3vTfe6Mt7EL2I_U7zYP9CzviVEYxkZyTcRdwVNwH9-JiWlMGPb7S9DDfmwXCgThC5fYJZFfmWNa59Ypfal6lu-qa0-yN_QFrJuyrDq4-GBcpaXJ99Pzw9Sqfyzh0xXl174UCD7NwBO6GiWWQtOVyZtmZTGDHFNWvLA-Ku9XArMfHFYHscznAWGeah3UU')"></div>
+<span class="text-sm font-semibold truncate">Váy Linen MiiT Autumn</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold bg-[#000]/10 text-[#000]">TikTok Shop</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold">982</td>
+<td class="px-6 py-4">
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-slate-800 h-full" style="width: 65%"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0" data-alt="Denim shorts minimalist product photography" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSr-Z-PhkDua57MM7XhabG4R91GeSmh3oGW1IzKY2OgHLxx-HGQu28Uu0j_ajuBfYbKFlaiiPrMDnhhM9Odm3ntOXZv9gZv3ibplVqmDxFOZM4z3wJjx34HqL45UdrZGeJbrgk032bQ1UspIXAy9Str-zKTIPOk29OtwdSX0tsB39KBPLd25pRxsOt9H1Ppx5TWMWtRFJK_kueU5MylJ5g73UvwTbpL-0K8fgrWZJ1lCA2HCcOSnmifyw4Dt1C_XrCNSzeC-_Me8zK')"></div>
+<span class="text-sm font-semibold truncate">Quần Short Jean Minimalist</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold bg-[#000080]/10 text-[#000080]">Lazada</span>
+</td>
+<td class="px-6 py-4 text-sm font-bold">756</td>
+<td class="px-6 py-4">
+<div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+<div class="bg-slate-800 h-full" style="width: 45%"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Recent Contacts -->
+<div class="space-y-6">
+<div class="bg-white rounded-xl border border-primary/40 shadow-sm overflow-hidden h-full">
+<div class="p-6 border-b border-primary/20 flex items-center justify-between">
+<h3 class="font-bold text-lg">Liên hệ mới nhất</h3>
+<span class="text-xs bg-primary text-slate-800 px-2 py-1 rounded font-bold">12 Mới</span>
+</div>
+<div class="p-4 space-y-4">
+<div class="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-bold">Nguyễn Thu Thảo</h4>
+<span class="text-[10px] text-slate-400">10p trước</span>
+</div>
+<p class="text-xs text-slate-600 line-clamp-2 italic">"Cho mình hỏi mẫu áo thun MiiT Oversize còn size L không ạ?"</p>
+<div class="mt-3 flex items-center justify-end">
+<button class="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">Phản hồi ngay</button>
+</div>
+</div>
+<div class="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-bold">Trần Minh Quân</h4>
+<span class="text-[10px] text-slate-400">2 giờ trước</span>
+</div>
+<p class="text-xs text-slate-600 line-clamp-2 italic">"Mình muốn đăng ký làm CTV bán hàng cho MiiT Fashion, cần thủ tục gì..."</p>
+<div class="mt-3 flex items-center justify-end">
+<button class="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">Phản hồi ngay</button>
+</div>
+</div>
+<div class="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-sm font-bold">Lê Hồng Hạnh</h4>
+<span class="text-[10px] text-slate-400">5 giờ trước</span>
+</div>
+<p class="text-xs text-slate-600 line-clamp-2 italic">"Đơn hàng của mình trên TikTok chưa thấy cập nhật trạng thái..."</p>
+<div class="mt-3 flex items-center justify-end">
+<button class="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">Phản hồi ngay</button>
+</div>
+</div>
+<button class="w-full py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors">
+                                Xem tất cả tin nhắn
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Distribution Visualization Placeholder -->
+<section class="bg-white rounded-xl border border-primary/40 shadow-sm p-8">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-lg font-bold">Xu hướng chuyển hướng theo kênh</h3>
+<p class="text-sm text-slate-500">Phân bổ lưu lượng truy cập từ website đến sàn TMĐT</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 px-3 py-1.5 border border-primary/30 rounded-lg text-sm font-medium cursor-pointer">
+<span>7 ngày qua</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="relative size-48 flex items-center justify-center">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36">
+<path class="stroke-slate-100 fill-none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-width="4"></path>
+<path class="stroke-orange-500 fill-none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="60, 100" stroke-width="4"></path>
+<path class="stroke-slate-900 fill-none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="25, 100" stroke-dashoffset="-60" stroke-width="4"></path>
+<path class="stroke-blue-800 fill-none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="15, 100" stroke-dashoffset="-85" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black">24.5k</span>
+<span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Clicks</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-6 w-full">
+<div class="flex items-start gap-3">
+<div class="size-3 rounded-full bg-orange-500 mt-1"></div>
+<div>
+<p class="text-sm font-bold">Shopee</p>
+<p class="text-xl font-black">14,707</p>
+<p class="text-xs text-slate-500">60% Tổng lượt click</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="size-3 rounded-full bg-slate-900 mt-1"></div>
+<div>
+<p class="text-sm font-bold">TikTok Shop</p>
+<p class="text-xl font-black">6,128</p>
+<p class="text-xs text-slate-500">25% Tổng lượt click</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="size-3 rounded-full bg-blue-800 mt-1"></div>
+<div>
+<p class="text-sm font-bold">Lazada</p>
+<p class="text-xl font-black">3,677</p>
+<p class="text-xs text-slate-500">15% Tổng lượt click</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body></html>
