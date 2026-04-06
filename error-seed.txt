@@ -1,0 +1,46 @@
+﻿node.exe : E:\JOB\MiiT\mi
+it-app\prisma\create-admi
+n.ts:2
+At line:1 char:1
++ & "C:\Program 
+Files\nodejs/node.exe" 
+"C:\Program 
+Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo       
+       : NotSpecified:   
+  (E:\JOB\MiiT\mii...e   
+ ate-admin.ts:2:Strin    
+g) [], RemoteExcepti    
+on
+    + FullyQualifiedErro 
+   rId : NativeCommandE  
+  rror
+ 
+import { PrismaClient } 
+from "@prisma/client";
+         ^
+SyntaxError: The 
+requested module 
+'@prisma/client' does 
+not provide an export 
+named 'PrismaClient'
+    at #_instantiate (nod
+e:internal/modules/esm/mo
+dule_job:254:21)
+    at async 
+ModuleJob.run (node:inter
+nal/modules/esm/module_jo
+b:369:5)
+    at async onImport.tra
+cePromise.__proto__ (node
+:internal/modules/esm/loa
+der:671:26)
+    at async asyncRunEntr
+yPointWithESMLoader (node
+:internal/modules/run_mai
+n:101:5)
+
+Node.js v24.11.1

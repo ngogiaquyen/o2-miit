@@ -1,10 +1,15 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono, Outfit } from "next/font/google"
 import type { Metadata } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
 
-const fontSans = Geist({
+const fontGeist = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist",
+})
+
+const fontSans = Outfit({
   subsets: ["latin"],
   variable: "--font-sans",
 })
@@ -28,9 +33,9 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={cn("antialiased", fontSans.variable, "font-sans", fontMono.variable)}
+      className={cn("antialiased", fontSans.variable, fontGeist.variable, "font-sans", fontMono.variable)}
     >
-      <body className="min-h-screen flex flex-col bg-background text-foreground">
+      <body className="min-h-screen flex flex-col text-foreground">
         <ThemeProvider>
           {children}
         </ThemeProvider>

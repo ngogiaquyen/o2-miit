@@ -5,8 +5,14 @@ import {
   Eye,
   ChevronDown
 } from 'lucide-react';
+import { prisma } from '@/lib/prisma';
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const [productCount, categoryCount] = await Promise.all([
+    prisma.product.count(),
+    prisma.category.count(),
+  ]);
+
   return (
     <div className="p-8 space-y-8 max-w-7xl mx-auto w-full">
       <section>
@@ -15,7 +21,7 @@ export default function AdminDashboardPage() {
           <p className="text-slate-500">Dưới đây là hoạt động của cửa hàng bạn trong 24 giờ qua.</p>
         </div>
         {/* Metrics Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
               <MousePointerClick className="p-2 bg-primary/40 rounded-lg text-slate-800 w-10 h-10" />
@@ -31,17 +37,8 @@ export default function AdminDashboardPage() {
               <span className="text-xs font-bold text-slate-500 bg-slate-50 px-2 py-1 rounded">0%</span>
             </div>
             <p className="text-sm font-medium text-slate-500 mb-1">Số sản phẩm đang bán</p>
-            <h3 className="text-2xl font-black">186</h3>
-            <p className="text-[10px] text-slate-400 mt-2">Trong 5 bộ sưu tập</p>
-          </div>
-          <div className="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
-            <div className="flex justify-between items-start mb-4">
-              <MessageCircleQuestion className="p-2 bg-primary/40 rounded-lg text-slate-800 w-10 h-10" />
-              <span className="text-xs font-bold text-orange-600 bg-orange-50 px-2 py-1 rounded">+3</span>
-            </div>
-            <p className="text-sm font-medium text-slate-500 mb-1">Yêu cầu liên hệ mới</p>
-            <h3 className="text-2xl font-black">12</h3>
-            <p className="text-[10px] text-slate-400 mt-2">Cần phản hồi sớm</p>
+            <h3 className="text-2xl font-black">{productCount}</h3>
+            <p className="text-[10px] text-slate-400 mt-2">Trong {categoryCount} danh mục</p>
           </div>
           <div className="bg-white p-6 rounded-xl border border-primary/40 shadow-sm hover:shadow-md transition-shadow">
             <div className="flex justify-between items-start mb-4">
@@ -54,9 +51,10 @@ export default function AdminDashboardPage() {
           </div>
         </div>
       </section>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <div className="grid grid-cols-1 gap-8">
         {/* Most Clicked Products */}
-        <div className="lg:col-span-2 space-y-6">
+        <div className="space-y-6">
           <div className="bg-white rounded-xl border border-primary/40 shadow-sm overflow-hidden">
             <div className="p-6 border-b border-primary/20 flex items-center justify-between">
               <h3 className="font-bold text-lg">Sản phẩm được click nhiều nhất</h3>
@@ -140,58 +138,8 @@ export default function AdminDashboardPage() {
             </div>
           </div>
         </div>
-        {/* Recent Contacts */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-xl border border-primary/40 shadow-sm overflow-hidden h-full flex flex-col">
-            <div className="p-6 border-b border-primary/20 flex items-center justify-between">
-              <h3 className="font-bold text-lg">Liên hệ mới nhất</h3>
-              <span className="text-xs bg-primary text-slate-800 px-2 py-1 rounded font-bold">12 Mới</span>
-            </div>
-            <div className="p-4 space-y-4 flex-1">
-              <div className="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="text-sm font-bold">Nguyễn Thu Thảo</h4>
-                  <span className="text-[10px] text-slate-400">10p trước</span>
-                </div>
-                <p className="text-xs text-slate-600 line-clamp-2 italic">&quot;Cho mình hỏi mẫu áo thun MiiT Oversize còn size L không ạ?&quot;</p>
-                <div className="mt-3 flex items-center justify-end">
-                  <button className="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">
-                    Phản hồi ngay
-                  </button>
-                </div>
-              </div>
-              <div className="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="text-sm font-bold">Trần Minh Quân</h4>
-                  <span className="text-[10px] text-slate-400">2 giờ trước</span>
-                </div>
-                <p className="text-xs text-slate-600 line-clamp-2 italic">&quot;Mình muốn đăng ký làm CTV bán hàng cho MiiT Fashion, cần thủ tục gì...&quot;</p>
-                <div className="mt-3 flex items-center justify-end">
-                  <button className="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">
-                    Phản hồi ngay
-                  </button>
-                </div>
-              </div>
-              <div className="p-3 rounded-lg border border-primary/20 hover:border-primary transition-all cursor-pointer">
-                <div className="flex justify-between items-start mb-2">
-                  <h4 className="text-sm font-bold">Lê Hồng Hạnh</h4>
-                  <span className="text-[10px] text-slate-400">5 giờ trước</span>
-                </div>
-                <p className="text-xs text-slate-600 line-clamp-2 italic">&quot;Đơn hàng của mình trên TikTok chưa thấy cập nhật trạng thái...&quot;</p>
-                <div className="mt-3 flex items-center justify-end">
-                  <button className="text-[10px] font-black uppercase tracking-widest text-slate-800 hover:underline">
-                    Phản hồi ngay
-                  </button>
-                </div>
-              </div>
-              <button className="w-full py-3 text-sm font-bold text-slate-500 hover:text-slate-800 transition-colors">
-                Xem tất cả tin nhắn
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
-      {/* Distribution Visualization Placeholder */}
+
       <section className="bg-white rounded-xl border border-primary/40 shadow-sm p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
           <div>

@@ -17,9 +17,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+    <div className="flex min-h-screen bg-background-light  text-slate-900  font-display">
       {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-primary/30 flex flex-col bg-white dark:bg-background-dark/50 shrink-0">
+      <aside className="w-64 border-r border-primary/30 flex flex-col bg-white  shrink-0">
         <div className="p-6 flex items-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center overflow-hidden border border-primary/50">
             <Shirt className="text-slate-800 w-5 h-5" />
@@ -38,17 +38,9 @@ export default function AdminLayout({
             <ShoppingBag className="w-5 h-5" />
             <span className="text-sm font-medium">Sản phẩm</span>
           </Link>
-          <Link href="/admin/collections" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors">
+          <Link href="/admin/categories" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors">
             <Layers className="w-5 h-5" />
-            <span className="text-sm font-medium">Bộ sưu tập</span>
-          </Link>
-          <Link href="/admin/messages" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors">
-            <MessageSquare className="w-5 h-5" />
-            <span className="text-sm font-medium">Tin nhắn</span>
-          </Link>
-          <Link href="/admin/settings" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 hover:bg-primary/20 transition-colors">
-            <Settings className="w-5 h-5" />
-            <span className="text-sm font-medium">Cài đặt</span>
+            <span className="text-sm font-medium">Danh mục</span>
           </Link>
         </nav>
         <div className="p-4 border-t border-primary/20">
